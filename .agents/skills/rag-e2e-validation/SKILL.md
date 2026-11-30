@@ -5,62 +5,29 @@ description: RAG StepLab E2E profile/target selection and execution evidence for
 
 # RAG E2E Validation
 
-Komutlar `package.json`, projeler `playwright.config.ts`, CI seçimi
-`.github/scripts/classify-changes.mjs` ve `.github/workflows/ci.yml` içindedir.
-Bu skill mevcut script'leri kullanır; ayrı runner veya fixture sistemi oluşturmaz.
+Komutlar `package.json`, projeler `playwright.config.ts`, CI seçimi `.github/scripts/classify-changes.mjs` ve `.github/workflows/ci.yml`. Mevcut script'leri kullan; ayrı runner ya da fixture sistemi kurma.
 
-## Profil seçimi
-
-| İstenen kanıt | Mevcut komut | Sınır |
+| İstenen kanıt | Komut | Sınır |
 | --- | --- | --- |
 | Dar UI/contract akışı | `npm run e2e:smoke -- <spec>` | Seeded API, gerçek dedicated auth |
 | Kritik akışlar | `npm run e2e:critical` | Seeded kritik alt küme |
 | Auth değişikliği | `npm run e2e:auth` | Gerçek auth işlemleri |
-| React görsel/geometri regresyonu | `npm run e2e:visual:production` | Seeded API; [visual runbook](../../../docs/production-visual-regression.md) |
+| React görsel regresyonu | `npm run e2e:visual:production` | Seeded API; [visual runbook](../../../docs/production-visual-regression.md) |
 | Gerçek provider pipeline | `npm run e2e:full` | Hosted veri ve provider maliyeti, tek worker |
 
-Küçük UI değişikliği full-RAG gerektirmez. Seeded/visual başarı gerçek Docling,
-Gemini veya corpus kalitesi kanıtı değildir. Görsel baseline güncellemesi yalnız
-bilinçli tasarım değişikliği kapsamında yapılır; başarısız testi geçirmek için yapılmaz.
+Küçük UI değişikliği full-RAG gerektirmez. Seeded/visual başarı gerçek Docling, Gemini ya da corpus kalitesi kanıtı değildir. Görsel baseline yalnız bilinçli tasarım değişikliğinde güncellenir, testi geçirmek için değil.
 
 ## Hedef ve hazırlık
 
-1. Değişiklik etkisini ve istenen kanıtı seçin. Yerel, Preview ve production
-   hedeflerini `E2E_BASE_URL`, `E2E_API_BASE_URL`, Supabase hedefi ve test hesabıyla
-   birlikte değerlendirin; localhost frontend hosted API/auth kullanabilir.
-2. `e2e:bootstrap`/`e2e:user` dış kullanıcı state'ini değiştirebilir; hedef ve
-   yetkiyi önceden doğrulayın. Bootstrap `SUPABASE_PROJECT_REF` ve `E2E_USER_EMAIL`'i
-   açıkça ister; `e2e:user` marker'sız mevcut hesabı değiştirmeyi reddeder. E2E credential isimleri
-   `E2E_USER_EMAIL`, `E2E_USER_PASSWORD`, `E2E_SUPABASE_SECRET_KEY`;
-   protected Preview bypass secret'ı `VERCEL_AUTOMATION_BYPASS_SECRET`'tır.
-   Değerleri loglamayın; bypass secret'ını URL veya trace'e koymayın. Bootstrap
-   değerleri ignored `.env.e2e.local` dosyasına yazar.
-3. Deployment doğrulaması isteniyorsa SHA ve hedef URL ilişkisini doğrulayın.
-   Manual Heavy validation non-full profiller için exact Vercel deployment arar;
-   full-RAG sabit production URL kullanır. Seçili ref canlı SHA kanıtı değildir.
-4. Auth state ve raporlar ignored `output/playwright/` altında kalır; `.auth/`
-   artifact paylaşımına dahil edilmez. Artifact ve cleanup ayrıntıları
-   `scripts/e2e.mjs` ve `.github/workflows/e2e-full.yml` içindedir.
+- Yerel, Preview ve production hedefini `E2E_BASE_URL`, `E2E_API_BASE_URL`, Supabase hedefi ve test hesabıyla birlikte seç; localhost frontend hosted API/auth kullanabilir.
+- `e2e:bootstrap` ve `e2e:user` dış kullanıcı state'ini değiştirebilir; hedef ve yetkiyi önceden doğrula. Credential değerlerini loglama; `VERCEL_AUTOMATION_BYPASS_SECRET`'ı URL ya da trace'e koyma.
+- Deployment doğrulamasında SHA ile hedef URL ilişkisini doğrula. Manual Heavy validation non-full profiller için exact Vercel deployment arar; full-RAG sabit production URL kullanır. Seçili ref canlı SHA kanıtı değildir.
+- Auth state ve raporlar `output/playwright/` altında kalır; `.auth/` artifact paylaşımına girmez.
 
 ## Hosted full-RAG
 
-Yalnız mevcut hedef/işlem yetkisiyle ilerleyin. `scripts/e2e.mjs` cleanup guard'ı
-production target beyanı, `E2E_ALLOW_PRODUCTION_CLEANUP=true`, dedicated
-`test_account` marker'ı ve authenticated owner API'sini birlikte kullanır;
-`E2E_TARGET=test` yalnız loopback veya `E2E_TEST_HOSTS` host'larını kabul eder.
-`e2e:cleanup` yalnız `e2e-<E2E_RUN_ID>-` önekli dokümanları, `-- --stale-hours N`
-yalnız N saatten eski `e2e-` dokümanlarını siler. Guard'ı aşmayın veya service-role
-ile genel silme eklemeyin.
+Yalnız mevcut hedef/işlem yetkisiyle. Cleanup guard'ı (`scripts/e2e.mjs`) production hedef beyanı, `E2E_ALLOW_PRODUCTION_CLEANUP=true`, dedicated `test_account` marker'ı ve owner API'sini birlikte ister; `E2E_TARGET=test` yalnız loopback ya da `E2E_TEST_HOSTS`. `e2e:cleanup` yalnız `e2e-<E2E_RUN_ID>-` önekli, `-- --stale-hours N` yalnız N saatten eski `e2e-` dokümanlarını siler. Guard'ı aşma, service-role ile genel silme ekleme.
 
-Runbook'taki sırayı kullanın: yetkili namespaced cleanup → tek-worker full-RAG
-→ başarısızlıkta da namespaced cleanup. Guard veya cleanup başarısızsa kapsamı
-büyütmeden kalan durumu raporlayın. Her full testin kendi verisini otomatik
-sildiğini varsaymayın. Semantic PDF smoke başka bir prosedürdür; ayrıntılar
-[deployment runbook](../../../docs/deployment.md) içindedir.
+Sıra: namespaced cleanup → tek-worker full-RAG → başarısızlıkta da namespaced cleanup. Guard ya da cleanup başarısızsa kapsamı büyütmeden kalan durumu raporla. Her full testin kendi verisini sildiğini varsayma.
 
-## Tamamlama kanıtı
-
-Seçilen profil/spec, hedef ve doğrulanabildiyse SHA, test sonucu ve artifact
-konumunu raporlayın. Hosted koşuda namespace/cleanup sonucunu ayrıca belirtin.
-Çalışmayan veya bloklanan katmanları açıkça ayırın; yerel/mock sonuçlarını canlı
-başarı olarak sunmayın.
+Rapor: profil/spec, hedef, doğrulanabildiyse SHA, sonuç, artifact yeri; hosted koşuda cleanup sonucu. Yerel/mock sonucu canlı başarı olarak sunma.
