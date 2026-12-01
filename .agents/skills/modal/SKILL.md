@@ -25,4 +25,4 @@ API image'a ağır worker bağımlılığı taşıma. Active `api_eu` ile legacy
 4. Prefetch'i yalnız model/artifact değişikliği ya da cache eksikliği kanıtıyla, ayrı operasyon olarak değerlendir.
 5. Deploy sonrası Modal tag/SHA, health/ready ve auth korumasını doğrula; worker/provider değişikliğinde remote import'u kontrol et. Gerçek parsing/provider doğrulaması için `rag-e2e-validation`.
 
-Local test, Modal tag, remote import, API health ve hosted RAG sonuçlarını ayrı raporla; Vercel SHA eşleşmesi otomatik garanti değildir. Eksik credential, yanlış hedef/tag ya da kalıcı smoke hatasında başka environment'a geçme, yeniden deploy döngüsü başlatma. Uzak Modal çağrılarında mevcut `.aio()` kullanımını koru.
+Local test, Modal tag, remote import, API health ve hosted RAG sonuçlarını ayrı raporla; Vercel SHA eşleşmesi otomatik garanti değildir. Eksik credential, yanlış hedef/tag ya da kalıcı smoke hatasında başka environment'a geçme, yeniden deploy döngüsü başlatma. Credential değerleri ve ham provider/PDF içerikleri çıktıya taşınmaz. Uzak Modal çağrılarında mevcut `.aio()` kullanımını koru.
