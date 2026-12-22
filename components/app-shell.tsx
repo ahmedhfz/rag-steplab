@@ -262,7 +262,7 @@ function UserMenu({ copy, user, onNavigate, onSignOut }: UserMenuProps) {
       <button
         aria-controls={isOpen ? panelId : undefined}
         aria-expanded={isOpen}
-        aria-label={`${displayName} — ${copy.common.accountMenu}`}
+        aria-label={`${displayName} ${secondaryLine} — ${copy.common.accountMenu}`}
         className="group/account flex w-full items-center gap-3 rounded-lg p-2 text-left transition-colors duration-150 hover:bg-primary_hover aria-expanded:bg-active"
         onClick={() => { setIsOpen(!isOpen); setOpenView("menu"); }}
         ref={triggerRef}
