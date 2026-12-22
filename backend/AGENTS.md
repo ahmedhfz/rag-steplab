@@ -1,6 +1,6 @@
 # RAG StepLab Backend
 
-FastAPI uygulaması `backend/app/`; Modal worker `backend/modal_app.py`. Frontend UI ve migration history backend'in değildir.
+FastAPI uygulaması `backend/app/`; Modal worker `backend/modal_app.py`.
 
 ## Auth ve veri bütünlüğü
 
