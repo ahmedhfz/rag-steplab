@@ -262,17 +262,20 @@ function UserMenu({ copy, user, onNavigate, onSignOut }: UserMenuProps) {
       <button
         aria-controls={isOpen ? panelId : undefined}
         aria-expanded={isOpen}
-        aria-label={`${displayName} ${secondaryLine} — ${copy.common.accountMenu}`}
         className="group/account flex w-full items-center gap-3 rounded-lg p-2 text-left transition-colors duration-150 hover:bg-primary_hover aria-expanded:bg-active"
         onClick={() => { setIsOpen(!isOpen); setOpenView("menu"); }}
         ref={triggerRef}
         type="button"
       >
         <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-full bg-tertiary text-xs font-semibold text-secondary ring-1 ring-secondary_alt ring-inset">{initials}</span>
+        {" "}
         <span className="min-w-0 flex-1">
           <span className="block truncate text-sm font-semibold text-primary" data-testid="app-shell-user-name">{displayName}</span>
+          {" "}
           <span className="block truncate text-xs text-tertiary">{secondaryLine}</span>
         </span>
+        {" "}
+        <span className="sr-only">— {copy.common.accountMenu}</span>
         <AppIcon aria-hidden="true" className="size-4 shrink-0 text-fg-quaternary transition-transform duration-200 group-aria-expanded/account:rotate-180" name="chevronUp" />
       </button>
 
