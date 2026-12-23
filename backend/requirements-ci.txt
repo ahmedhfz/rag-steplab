@@ -197,6 +197,7 @@ anyio==4.15.1 \
     #   fastapi
     #   google-genai
     #   httpx
+    #   httpx2
     #   starlette
     #   watchfiles
 ast-serialize==0.12.1 \
@@ -857,9 +858,9 @@ google-auth==2.61.0 \
     # via
     #   -c requirements.txt
     #   google-genai
-google-genai==2.29.0 \
-    --hash=sha256:124d3eef9ff6b9e4ea548f95ff5b7721683e7990c0a936b006d9e2ab61ea897d \
-    --hash=sha256:7adda55cb6746fb46d38ad3202c3372840b96eede964b5fb3df1469cd4998570
+google-genai==3.12.0 \
+    --hash=sha256:5e4568139b26829212b5925462a3d3d17d76f68958289b44575a9c80fb01103c \
+    --hash=sha256:e233c0abebb06674a3f6f93ba1c98c6886f98b515e68b254a3f5a7d71962dd78
     # via
     #   -c requirements.txt
     #   -r requirements.in
@@ -875,6 +876,7 @@ h11==0.16.0 \
     # via
     #   -c requirements.txt
     #   httpcore
+    #   httpcore2
     #   uvicorn
 h2==4.4.1 \
     --hash=sha256:0e25f1462b23c9cb82d9eb02e28bc706dac2a68cb457c6a0d74d63c8a2a5d0e6 \
@@ -895,6 +897,12 @@ httpcore==1.0.9 \
     # via
     #   -c requirements.txt
     #   httpx
+httpcore2==2.18.1 ; sys_platform != 'emscripten' \
+    --hash=sha256:102fedc5041ea203b7776445c5a3a41566d8225b030a4bb33cd9c7486645cd5e \
+    --hash=sha256:7efa2a2bb6ee1c499859276252e65083b7ac434f9781a96c9a6d7178b9eec252
+    # via
+    #   -c requirements.txt
+    #   httpx2
 httptools==0.9.0 \
     --hash=sha256:02bc5b3dcb6394b9d825fd62a7bfa0b2943063a3c89abc4492ad45e334a20eb5 \
     --hash=sha256:050f7ab098121873c8f13e35857f97ab60a76185c8302bde9a384939bb7c3b96 \
@@ -1023,13 +1031,24 @@ httpx==0.28.1 \
     # via
     #   -c requirements.txt
     #   -r requirements-ci.in
-    #   google-genai
     #   postgrest
     #   realtime
     #   storage3
     #   supabase
     #   supabase-auth
     #   supabase-functions
+httpx2==2.18.1 \
+    --hash=sha256:72412b3d2491b60287ed0d261b197e3b1b884212a2054925cc486a8f3d878372 \
+    --hash=sha256:f88c9d269efd0b6ee4a8e646a58d2729e91deca8573c99b735de5c9623cb58d6
+    # via
+    #   -c requirements.txt
+    #   google-genai
+httpx2-jsfetch==1.0 ; sys_platform == 'emscripten' \
+    --hash=sha256:70a0e3eabfef7cce5ad9c629f7d01ca05e418f586646f4ddf14782e4c1454c60 \
+    --hash=sha256:cb916b707601e69a07721aabc8f3f6659be3a6893bc1ff5c6f9e02241df2da32
+    # via
+    #   -c requirements.txt
+    #   httpx2
 hyperframe==6.1.0 \
     --hash=sha256:b03380493a519fce58ea5af42e4a42317bf9bd425596f7a0835ffce80f1a42e5 \
     --hash=sha256:f630908a00854a7adeabd6382b43923a4c4cd4b821fcb527e6ab9e15382a3b08
@@ -1043,6 +1062,7 @@ idna==3.20 \
     #   -c requirements.txt
     #   anyio
     #   httpx
+    #   httpx2
     #   requests
     #   yarl
 iniconfig==2.3.1 \
@@ -2354,6 +2374,13 @@ tiktoken==0.14.0 \
     # via
     #   -c requirements.txt
     #   -r requirements.in
+truststore==0.10.5 ; sys_platform != 'emscripten' \
+    --hash=sha256:30d36967ccaded5cbb38d602c433f53600036c79d502f4533a49b60a03bbefcd \
+    --hash=sha256:9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c
+    # via
+    #   -c requirements.txt
+    #   httpcore2
+    #   httpx2
 types-certifi==2021.10.8.3 \
     --hash=sha256:72cf7798d165bc0b76e1c10dd1ea3097c7063c42c21d664523b928e88b554a4f \
     --hash=sha256:b2d1e325e69f71f7c78e5943d410e650b4707bb0ef32e4ddf3da37f54176e88a
