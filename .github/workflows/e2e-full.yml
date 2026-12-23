@@ -156,8 +156,8 @@ jobs:
           retention-days: 3
 
   full-rag:
-    # Gerçek provider + production verisi. Service-role key yalnız bu environment'ta
-    # (deployment branch policy = main) ve yalnız kullanıcı/cleanup adımlarında.
+    # Gerçek provider + production verisi. Service-role key yalnız kullanıcı/cleanup
+    # adımlarına verilir; hedef secret yerleşimi docs/deployment.md'de.
     name: full-rag
     if: inputs.suite == 'full-rag'
     runs-on: ubuntu-latest

@@ -175,9 +175,8 @@ muaftır ve düzeltilmiş sürüm çıkınca kaldırılır. `docling-ibm-models`
 Override listesi değişirse bu karşılaştırma tekrarlanır; Docling
 yükseltilince override'lar ve `--no-deps` kaldırılır.
 Dependabot npm, Python (`uv` lock'ları) ve SHA ile pinli GitHub Actions için haftalık,
-bounded PR üretir. Repository private ve GitHub Code Scanning etkin olmadığı
-için CodeQL workflow'u bilinçli olarak yoktur; ücretsiz uygunluk doğrulanmadan
-Advanced Security gerektiren bir gate zorunlu kılınmaz.
+bounded PR üretir. Repository bilinçli olarak herkese açıktır. GitHub Code
+Scanning ve secret scanning etkin değildir; CodeQL workflow'u yoktur.
 
 ## Deploy sırası ve gerçek otomatik kapılar
 
@@ -222,9 +221,11 @@ Advanced Security gerektiren bir gate zorunlu kılınmaz.
 Supabase Dashboard repository integration kullanılmaz; migration authority
 GitHub Actions + Supabase CLI'dır. Linked işlem için `SUPABASE_ACCESS_TOKEN` ve
 `SUPABASE_PROJECT_REF`; Modal için `MODAL_TOKEN_ID` ve `MODAL_TOKEN_SECRET`
-gerekir. Bu secret'lar repository seviyesinde değil `production-release`
-environment'ındadır (deployment branch policy: `main`); service-role
-`E2E_SUPABASE_SECRET_KEY` yalnız `production-e2e` environment'ındadır. Secret'lar
+gerekir. Bu secret'lar ve service-role `E2E_SUPABASE_SECRET_KEY` şu anda
+repository seviyesindedir: `production-release` environment'ında secret ve branch
+policy yoktur, `production-e2e` ise henüz oluşturulmamıştır. Hedef, ilk grubu
+`production-release`'e, `E2E_SUPABASE_SECRET_KEY`'i `production-e2e`'ye taşımak, ikisine
+de `main` branch policy'si koymak ve repository kopyalarını silmektir. Secret'lar
 yalnız kullanan adımların env'ine verilir; secret gören job'larda `npm ci
 --ignore-scripts` kullanılır. GitHub environment adları büyük/küçük harf duyarsız
 olduğu için Vercel'in oluşturduğu `Production`/`Preview` environment'larıyla
