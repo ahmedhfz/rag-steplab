@@ -135,7 +135,7 @@ describe("AppShell navigation contract", () => {
     expect(authMocks.getUser).toHaveBeenCalledTimes(1);
     expect(screen.getByText("AH")).toBeVisible();
 
-    await user.click(screen.getByRole("button", { name: "Ahmed Hafızoğlu — Account menu" }));
+    await user.click(screen.getByRole("button", { name: "Ahmed Hafızoğlu ahmed@example.com — Account menu" }));
     const menu = screen.getByRole("group", { name: "Account menu" });
 
     await waitFor(() => expect(within(menu).getByRole("button", { name: "Help" })).toBeVisible());
@@ -154,7 +154,7 @@ describe("AppShell navigation contract", () => {
     renderShell("/");
     await waitFor(() => expect(screen.getByText("Ahmed Hafızoğlu")).toBeVisible());
 
-    const trigger = screen.getByRole("button", { name: "Ahmed Hafızoğlu — Account menu" });
+    const trigger = screen.getByRole("button", { name: "Ahmed Hafızoğlu ahmed@example.com — Account menu" });
     expect(trigger).not.toHaveAttribute("aria-haspopup");
     expect(trigger).not.toHaveAttribute("aria-controls");
     await user.click(trigger);
