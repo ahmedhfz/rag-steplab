@@ -182,9 +182,12 @@ jobs:
             CVE-2026-105742 CVE-2026-105743 CVE-2026-105744 CVE-2026-105745 CVE-2026-105746
             CVE-2026-105747 CVE-2026-105748 CVE-2026-105749 CVE-2026-105750 CVE-2026-105751
           )
+          # Pillow 13.0.0 (son sürüm): ImageMath'te tamsayı bölmesi süreci çökertebilir, düzeltilmiş sürüm
+          # henüz yok. Uygulama ve worker lock'undaki paketler ImageMath kullanmaz; düzeltme çıkınca kaldırın.
+          pillow_ignores=(CVE-2026-137940)
           audit=("$RUNNER_TEMP/pip-audit/bin/python" -m pip_audit --progress-spinner off --disable-pip)
           "${audit[@]}" -r backend/requirements-ci.txt
-          "${audit[@]}" -r backend/requirements-worker.txt "${docling_ignores[@]/#/--ignore-vuln=}"
+          "${audit[@]}" -r backend/requirements-worker.txt "${docling_ignores[@]/#/--ignore-vuln=}" "${pillow_ignores[@]/#/--ignore-vuln=}"
 
       - name: Run all backend unit and contract tests
         if: steps.classify.outputs.backend == 'true'

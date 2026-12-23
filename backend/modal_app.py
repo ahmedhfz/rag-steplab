@@ -57,7 +57,12 @@ worker_image = (
     .pip_install_from_requirements(str(_BACKEND_ROOT / "requirements.txt"))
     # The worker lock pins the CPU-only torch/torchvision wheels by URL and hash,
     # so the CPU worker never pulls multi-gigabyte CUDA runtime layers.
-    .pip_install_from_requirements(str(_BACKEND_ROOT / "requirements-worker.txt"))
+    # `--no-deps`: the lock is complete, and its security floors deliberately exceed the
+    # upper bounds declared by Docling 2.117.0 (requirements-worker-overrides.txt), which
+    # pip would otherwise reject as a conflict.
+    .pip_install_from_requirements(
+        str(_BACKEND_ROOT / "requirements-worker.txt"), extra_options="--no-deps"
+    )
     # Keep this runtime-only layer after the Python dependency layers so a
     # package-list change does not force the large Docling/Torch stack to rebuild.
     .apt_install("libgl1", "libglib2.0-0")

@@ -12,9 +12,11 @@ const backend = path.resolve(import.meta.dirname, "../../backend");
 // Sıra önemli: diğer girdiler requirements.txt'yi constraint olarak kullanır.
 const locks = ["requirements", "requirements-ci", "requirements-worker", "requirements-dev"];
 const compileOptions = ["--universal", "--generate-hashes", "--python-version", "3.13"];
+// Docling yığınını içeren lock'lar: güvenlik düzeltmeleri Docling'in üst sınırlarını aşar.
+const overrides = { "requirements-worker": "requirements-worker-overrides.txt", "requirements-dev": "requirements-worker-overrides.txt" };
 
 function compile(name, outputFile, extraArgs = []) {
-  execFileSync("uv", ["pip", "compile", ...compileOptions, ...extraArgs, "--output-file", outputFile, `${name}.in`], {
+  execFileSync("uv", ["pip", "compile", ...compileOptions, ...(overrides[name] ? ["--override", overrides[name]] : []), ...extraArgs, "--output-file", outputFile, `${name}.in`], {
     cwd: backend,
     stdio: ["ignore", "ignore", "inherit"],
   });

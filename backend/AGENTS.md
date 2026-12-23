@@ -18,4 +18,4 @@ Profil `app/ocr.py`'de hash ile sabit (CPU ONNX Runtime). Modeller request sıra
 
 ## Bağımlılıklar
 
-`requirements*.in` düzenlenir; `.txt` dosyaları hash'li lock'tur, elle düzenlenmez (kökten `npm run python:lock`). `requirements-ci` hafif CI, `requirements-worker` Docling/ML, `requirements` çalışma zamanı; CI'ye ağır worker paketi eklenmez.
+`requirements*.in` düzenlenir; `.txt` dosyaları hash'li lock'tur, elle düzenlenmez (kökten `npm run python:lock`). `requirements-ci` hafif CI, `requirements-worker` Docling/ML, `requirements` çalışma zamanı; `requirements-worker-overrides.txt` Docling'in üst sınırını aşan güvenlik tabanları, bu yüzden worker/dev lock'ları `--no-deps` ile kurulur; CI'ye ağır worker paketi eklenmez.

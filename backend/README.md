@@ -121,7 +121,7 @@ Backend'i tek başına çalıştırmak için PowerShell:
 ```powershell
 cd backend
 python -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.venv\Scripts\python.exe -m pip install --no-deps -r requirements-dev.txt
 .venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
 ```
 
