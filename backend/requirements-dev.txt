@@ -1006,9 +1006,9 @@ google-auth==2.61.0 \
     # via
     #   -c requirements.txt
     #   google-genai
-google-genai==2.29.0 \
-    --hash=sha256:124d3eef9ff6b9e4ea548f95ff5b7721683e7990c0a936b006d9e2ab61ea897d \
-    --hash=sha256:7adda55cb6746fb46d38ad3202c3372840b96eede964b5fb3df1469cd4998570
+google-genai==3.12.0 \
+    --hash=sha256:5e4568139b26829212b5925462a3d3d17d76f68958289b44575a9c80fb01103c \
+    --hash=sha256:e233c0abebb06674a3f6f93ba1c98c6886f98b515e68b254a3f5a7d71962dd78
     # via
     #   -c requirements.txt
     #   -r requirements.in
@@ -1067,7 +1067,9 @@ httpcore==1.0.9 \
 httpcore2==2.18.1 ; sys_platform != 'emscripten' \
     --hash=sha256:102fedc5041ea203b7776445c5a3a41566d8225b030a4bb33cd9c7486645cd5e \
     --hash=sha256:7efa2a2bb6ee1c499859276252e65083b7ac434f9781a96c9a6d7178b9eec252
-    # via httpx2
+    # via
+    #   -c requirements.txt
+    #   httpx2
 httptools==0.9.0 \
     --hash=sha256:02bc5b3dcb6394b9d825fd62a7bfa0b2943063a3c89abc4492ad45e334a20eb5 \
     --hash=sha256:050f7ab098121873c8f13e35857f97ab60a76185c8302bde9a384939bb7c3b96 \
@@ -1197,7 +1199,6 @@ httpx==0.28.1 \
     #   -c requirements.txt
     #   -r requirements-ci.in
     #   docling-slim
-    #   google-genai
     #   postgrest
     #   realtime
     #   storage3
@@ -1207,11 +1208,16 @@ httpx==0.28.1 \
 httpx2==2.18.1 \
     --hash=sha256:72412b3d2491b60287ed0d261b197e3b1b884212a2054925cc486a8f3d878372 \
     --hash=sha256:f88c9d269efd0b6ee4a8e646a58d2729e91deca8573c99b735de5c9623cb58d6
-    # via huggingface-hub
+    # via
+    #   -c requirements.txt
+    #   google-genai
+    #   huggingface-hub
 httpx2-jsfetch==1.0 ; sys_platform == 'emscripten' \
     --hash=sha256:70a0e3eabfef7cce5ad9c629f7d01ca05e418f586646f4ddf14782e4c1454c60 \
     --hash=sha256:cb916b707601e69a07721aabc8f3f6659be3a6893bc1ff5c6f9e02241df2da32
-    # via httpx2
+    # via
+    #   -c requirements.txt
+    #   httpx2
 huggingface-hub==2.8.0 \
     --hash=sha256:4c14389247457225fa4f2eddbf59d39ec7fa5dcaec3d5d3aa641df19f443fa3e \
     --hash=sha256:e70940e7dda7b2c49d5bfe521d380501322ba9b96c33745318ffd902793c5ad6
@@ -2678,7 +2684,9 @@ psycopg==3.3.6 \
     --hash=sha256:c081f2250df751a943036e42db6df4571c66cd0aabe8291a7a506512b12007d2
     # via
     #   -c requirements.txt
+    #   -r requirements-ci.in
     #   -r requirements.in
+    #   -r requirements-dev.in
 psycopg-binary==3.3.6 ; implementation_name != 'pypy' \
     --hash=sha256:05a83ac9fd52b9bca7cb5ab04b3691163170bd16f53defa27216ea3aa07ee781 \
     --hash=sha256:0a52991594ac4db888c7d39bccef331797e30cb31a95cae02cf2607f83a42dc2 \
@@ -2985,7 +2993,9 @@ pyjwt==2.15.1 \
     --hash=sha256:4f259e80cdfb6b3fc18a7de51fd1ef9ec79652f25019bae68975ca2468a34df8
     # via
     #   -c requirements.txt
+    #   -r requirements-ci.in
     #   -r requirements.in
+    #   -r requirements-dev.in
     #   supabase-auth
 pylatexenc==2.11 \
     --hash=sha256:305a072a99ce736246049c9da05841b9d718c0f7ea8888f5f596cf15cb621053 \
@@ -4092,6 +4102,7 @@ truststore==0.10.5 ; sys_platform != 'emscripten' \
     --hash=sha256:30d36967ccaded5cbb38d602c433f53600036c79d502f4533a49b60a03bbefcd \
     --hash=sha256:9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c
     # via
+    #   -c requirements.txt
     #   httpcore2
     #   httpx2
 typer==0.26.8 \
@@ -4180,7 +4191,9 @@ uvicorn==0.54.0 \
     --hash=sha256:a2e33cbfaa0306f8e6b0c13e0cb89d7d7a2da3e62b90c66e18c33d9807b28620
     # via
     #   -c requirements.txt
+    #   -r requirements-ci.in
     #   -r requirements.in
+    #   -r requirements-dev.in
 uvloop==0.23.0 ; platform_python_implementation != 'PyPy' and sys_platform != 'cygwin' and sys_platform != 'win32' \
     --hash=sha256:0305871ac712f54b62af73f943dbf21ae3ce80a44bc0f0151424484affa85645 \
     --hash=sha256:090865d8ce7a03986755a3ce711b7dd0d4b44eb14ab74368b717f3fad1180208 \

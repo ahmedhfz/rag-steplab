@@ -2,3 +2,8 @@
 -r requirements-ci.in
 -r requirements-worker.in
 -c requirements.txt
+# requirements.in'deki ek paketli bağımlılıklar; sürüm aralığı yalnız oradadır. Dependabot bunları `ad[ek]`
+# diye arar, lock'ta ise `ad` yazar: burada anılmazsa güncellerken bu dosyanın lock'unu yenilemez.
+uvicorn[standard]
+psycopg[binary]
+PyJWT[crypto]
