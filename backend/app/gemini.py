@@ -187,6 +187,8 @@ class GeminiService:
                 self._client = genai.Client(
                     api_key=self.settings.gemini_api_key,
                     http_options=types.HttpOptions(
+                        # SDK 3 varsayılanı `v1`; `-latest` ve bazı `-preview` modeller orada yok.
+                        api_version="v1beta",
                         timeout=max(1, self.settings.gemini_timeout_seconds) * 1000,
                         # Retry tek yerde yönetilir; SDK varsayılanı ayarlanan
                         # deneme sayısını istemeden katlamamalıdır.
@@ -206,22 +208,22 @@ class GeminiService:
     @staticmethod
     def _is_timeout(exc: Exception) -> bool:
         try:
-            import httpx
+            import httpx2
 
-            if isinstance(exc, httpx.TimeoutException):
+            if isinstance(exc, httpx2.TimeoutException):
                 return True
-        except ImportError:  # pragma: no cover - httpx ships with google-genai
+        except ImportError:  # pragma: no cover - httpx2 ships with google-genai
             pass
         return isinstance(exc, TimeoutError)
 
     @staticmethod
     def _is_connection_error(exc: Exception) -> bool:
         try:
-            import httpx
+            import httpx2
 
-            if isinstance(exc, (httpx.ConnectError, httpx.RemoteProtocolError, httpx.ReadError)):
+            if isinstance(exc, (httpx2.ConnectError, httpx2.RemoteProtocolError, httpx2.ReadError)):
                 return True
-        except ImportError:  # pragma: no cover - httpx ships with google-genai
+        except ImportError:  # pragma: no cover - httpx2 ships with google-genai
             pass
         return isinstance(exc, ConnectionError)
 

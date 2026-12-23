@@ -130,20 +130,41 @@ class ProviderError(Exception):
         self.code = code
 
 
+def test_real_sdk_client_uses_v1beta_and_its_transport_errors_are_recognised(monkeypatch):
+    """The SDK owns its HTTP library; the error checks must follow it when it changes."""
+    import socket
+
+    import pytest
+
+    with socket.socket() as server:
+        server.bind(("127.0.0.1", 0))
+        server.listen()  # Accepts connections but never answers.
+        monkeypatch.setenv("GOOGLE_GEMINI_BASE_URL", f"http://127.0.0.1:{server.getsockname()[1]}")
+        client = GeminiService(Settings(gemini_api_key="test", gemini_timeout_seconds=1)).client
+        with pytest.raises(Exception) as timeout:
+            client.models.count_tokens(model="gemini-embedding-2", contents="x")
+    assert GeminiService._is_timeout(timeout.value)
+    assert "/v1beta/" in str(timeout.value.request.url)
+
+    with pytest.raises(Exception) as refused:
+        client.models.count_tokens(model="gemini-embedding-2", contents="x")
+    assert GeminiService._is_connection_error(refused.value) or GeminiService._is_timeout(refused.value)
+
+
 def test_timeout_is_retried_once_not_until_retry_budget(monkeypatch):
-    import httpx
+    import httpx2
     import pytest
 
     from app.errors import ApiProblem
 
     sleeps = []
     ok = SimpleNamespace(text='{"orderedCandidateIds":["a"]}', model_version="m")
-    service, calls = _service(iter([httpx.ReadTimeout("slow"), ok]), sleeps=sleeps, monkeypatch=monkeypatch)
+    service, calls = _service(iter([httpx2.ReadTimeout("slow"), ok]), sleeps=sleeps, monkeypatch=monkeypatch)
     assert service.rerank("prompt")[0] == ["a"]
     assert len(calls) == 2
 
     service, calls = _service(
-        iter([httpx.ReadTimeout("slow"), httpx.ReadTimeout("slow"), ok]), sleeps=sleeps, monkeypatch=monkeypatch
+        iter([httpx2.ReadTimeout("slow"), httpx2.ReadTimeout("slow"), ok]), sleeps=sleeps, monkeypatch=monkeypatch
     )
     with pytest.raises(ApiProblem) as error:
         service.rerank("prompt")
@@ -402,18 +423,18 @@ def test_primary_answer_is_not_marked_as_fallback(monkeypatch):
 
 
 def test_timeout_moves_to_the_fallback_and_a_second_timeout_stops(monkeypatch):
-    import httpx
+    import httpx2
     import pytest
 
     from app.errors import ApiProblem
 
     ok = SimpleNamespace(text='{"orderedCandidateIds":["a"]}', model_version="fallback-v1")
-    service, calls = _service(iter([httpx.ReadTimeout("slow"), ok]), sleeps=[], monkeypatch=monkeypatch, **_FALLBACK_SETTINGS)
+    service, calls = _service(iter([httpx2.ReadTimeout("slow"), ok]), sleeps=[], monkeypatch=monkeypatch, **_FALLBACK_SETTINGS)
     assert service.rerank("prompt")[1].fallback_model == "fallback-v1"
     assert [call["model"] for call in calls] == ["primary-v1", "fallback-v1"]
 
     service, calls = _service(
-        iter([httpx.ReadTimeout("slow"), httpx.ReadTimeout("slow"), ok]), sleeps=[], monkeypatch=monkeypatch, **_FALLBACK_SETTINGS
+        iter([httpx2.ReadTimeout("slow"), httpx2.ReadTimeout("slow"), ok]), sleeps=[], monkeypatch=monkeypatch, **_FALLBACK_SETTINGS
     )
     with pytest.raises(ApiProblem) as error:
         service.rerank("prompt")

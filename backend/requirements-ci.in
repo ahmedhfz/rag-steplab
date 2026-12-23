@@ -7,3 +7,8 @@ ruff>=0.17.8,<0.18
 mypy>=2.4,<3
 # Lock tutarlılık kontrolü (.github/scripts/python-locks.mjs --check).
 uv>=0.14.0,<0.15
+# requirements.in'deki ek paketli bağımlılıklar; sürüm aralığı yalnız oradadır. Dependabot bunları `ad[ek]`
+# diye arar, lock'ta ise `ad` yazar: burada anılmazsa güncellerken bu dosyanın lock'unu yenilemez.
+uvicorn[standard]
+psycopg[binary]
+PyJWT[crypto]
