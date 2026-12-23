@@ -48,7 +48,8 @@ test("tek gerçek Docling + Gemini golden path kalıcı RAG lifecycle'ını doğ
   const createEmbeddingsButton = page.getByRole("button", { name: "Create embeddings" });
   await expect(createEmbeddingsButton).toBeEnabled({ timeout: 60_000 });
   await createEmbeddingsButton.click();
-  await page.getByTestId("embedding-details").locator("summary").click();
+  // Ayrıntılar yalnız embedding tamamlanınca çizilir; scale-to-zero worker soğuk başlayabilir.
+  await page.getByTestId("embedding-details").locator("summary").click({ timeout: 3 * 60_000 });
   await expect(page.getByText("gemini-embedding-2", { exact: false }).first()).toBeVisible({ timeout: 2 * 60_000 });
 
   await page.goto("/playground");
@@ -63,10 +64,13 @@ test("tek gerçek Docling + Gemini golden path kalıcı RAG lifecycle'ını doğ
   await page.getByRole("button", { name: "Close" }).click();
 
   await page.goto("/evaluation");
+  // Belge yüklenince form yeniden kurulur; öncesinde yazılan alanlar silinir.
+  const picker = page.getByTestId("source-picker-relevant-elements");
+  const chooseSources = picker.getByRole("button", { name: /Choose sources/ });
+  await expect(chooseSources).toBeVisible({ timeout: 60_000 });
   await page.getByLabel("Dataset name").fill(`e2e-${runId}-golden-dataset`);
   await page.getByLabel("Golden question").fill("What is the laboratory beacon code?");
-  const picker = page.getByTestId("source-picker-relevant-elements");
-  await picker.getByRole("button", { name: /Choose sources/ }).click();
+  await chooseSources.click();
   await picker.getByRole("searchbox", { name: "Search sources" }).fill("ORBIT-731");
   await picker.getByRole("list", { name: "Parsed source elements" }).getByRole("button", { name: /ORBIT-731/ }).first().click();
   await page.getByLabel("Reference answer").fill("ORBIT-731");
