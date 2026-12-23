@@ -21,7 +21,8 @@ updates:
         update-types: ["version-update:semver-major"]
 
   # backend/requirements*.in → requirements*.txt hash'li uv lock'ları. Dependabot `uv pip compile`
-  # başlığındaki seçeneklerle (--universal --generate-hashes --python-version) lock'ları yeniden üretir.
+  # başlığındaki seçeneklerle (--universal --generate-hashes --python-version) lock'ları yeniden üretir;
+  # `--override`'ı taşımaz, override'ları backend/pyproject.toml'dan okur.
   - package-ecosystem: uv
     directory: /backend
     schedule:

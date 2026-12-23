@@ -2,7 +2,8 @@
 //   node .github/scripts/python-locks.mjs            → lock'ları yeniden üret (mevcut pin'ler korunur)
 //   node .github/scripts/python-locks.mjs -- --upgrade-package pyjwt
 //   node .github/scripts/python-locks.mjs --check    → CI: lock'lar girdilerle, hash'lerle ve birbirleriyle tutarlı mı
-// Dependabot (`uv` ekosistemi) aynı başlık seçenekleriyle `.in` → `.txt` derlemesini kendisi yapar.
+// Dependabot (`uv` ekosistemi) aynı başlık seçenekleriyle `.in` → `.txt` derlemesini kendisi yapar; yalnız
+// tanıdığı seçenekleri taşır. Override gibi diğer ayarlar bu yüzden backend/pyproject.toml `[tool.uv]`'dedir.
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
@@ -12,11 +13,9 @@ const backend = path.resolve(import.meta.dirname, "../../backend");
 // Sıra önemli: diğer girdiler requirements.txt'yi constraint olarak kullanır.
 const locks = ["requirements", "requirements-ci", "requirements-worker", "requirements-dev"];
 const compileOptions = ["--universal", "--generate-hashes", "--python-version", "3.13"];
-// Docling yığınını içeren lock'lar: güvenlik düzeltmeleri Docling'in üst sınırlarını aşar.
-const overrides = { "requirements-worker": "requirements-worker-overrides.txt", "requirements-dev": "requirements-worker-overrides.txt" };
 
 function compile(name, outputFile, extraArgs = []) {
-  execFileSync("uv", ["pip", "compile", ...compileOptions, ...(overrides[name] ? ["--override", overrides[name]] : []), ...extraArgs, "--output-file", outputFile, `${name}.in`], {
+  execFileSync("uv", ["pip", "compile", ...compileOptions, ...extraArgs, "--output-file", outputFile, `${name}.in`], {
     cwd: backend,
     stdio: ["ignore", "ignore", "inherit"],
   });

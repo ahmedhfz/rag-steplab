@@ -13,7 +13,5 @@ onnxruntime==1.30.0
 docling-core==2.91.0
 docling-parse==7.13.0
 docling-ibm-models==3.14.0
-# Transitive güvenlik tabanı (PYSEC-2026-3929, PYSEC-2026-4174 5.10.0'da düzeltildi). docling-ibm-models
-# macOS'ta transformers'ı <5.9 ile sınırladığı için taban yalnız Modal/CI/Windows platformlarına uygulanır.
-transformers>=5.10.0 ; sys_platform != 'darwin'
-transformers>=5.4,<5.9 ; sys_platform == 'darwin'
+# Transitive güvenlik tabanı; asıl alt sınır pyproject.toml `[tool.uv]` override'ındadır.
+transformers>=5.25.0

@@ -58,7 +58,7 @@ worker_image = (
     # The worker lock pins the CPU-only torch/torchvision wheels by URL and hash,
     # so the CPU worker never pulls multi-gigabyte CUDA runtime layers.
     # `--no-deps`: the lock is complete, and its security floors deliberately exceed the
-    # upper bounds declared by Docling 2.117.0 (requirements-worker-overrides.txt), which
+    # upper bounds declared by Docling 2.117.0 (pyproject.toml `[tool.uv]`), which
     # pip would otherwise reject as a conflict.
     .pip_install_from_requirements(
         str(_BACKEND_ROOT / "requirements-worker.txt"), extra_options="--no-deps"
