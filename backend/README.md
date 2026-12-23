@@ -361,4 +361,7 @@ node ../.github/scripts/python-locks.mjs --check                      # CI kontr
 
 Script `uv`'yi PATH'te bekler (`requirements-ci.txt` içinde gelir). Worker lock'u Modal'ın
 linux/x86_64 ortamı için CPU-only torch wheel'ini URL + hash ile sabitler. Dependabot `uv`
-ekosistemiyle `.in` → `.txt` derlemesini aynı başlık seçenekleriyle kendisi yapar.
+ekosistemiyle `.in` → `.txt` derlemesini aynı başlık seçenekleriyle kendisi yapar; `--override` gibi
+tanımadığı seçenekleri düşürdüğü için üst sınır aşan tabanlar `pyproject.toml` `[tool.uv]`'dedir.
+Gömülü uv'si farklı sürümde olabilir: `--check` aynı marker'ın farklı yazımını, desteklenen her
+platformda aynı paketler kuruluyorsa kabul eder.

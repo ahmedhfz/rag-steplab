@@ -1,4 +1,5 @@
 import ast
+import tomllib
 from pathlib import Path
 
 import modal_app
@@ -76,7 +77,9 @@ def test_api_requirements_do_not_initialize_docling_runtime():
     assert "rapidocr==3.9.2" in worker_requirements
     assert "onnxruntime==1.30.0" in worker_requirements
     # Overrides exceed Docling's declared bounds, so the worker lock must install without deps.
-    assert "--override requirements-worker-overrides.txt" in worker_requirements
+    # They live in pyproject.toml because Dependabot recompiles the locks without `--override`.
+    uv_settings = tomllib.loads((backend_root / "pyproject.toml").read_text(encoding="utf-8"))["tool"]["uv"]
+    assert "pillow>=13.0.0" in uv_settings["override-dependencies"]
     modal_source = Path(modal_app.__file__).read_text(encoding="utf-8")
     assert 'requirements-worker.txt"), extra_options="--no-deps"' in modal_source
     assert modal_app.worker_env["RAG_OCR_MODEL_PATH"] == modal_app.OCR_MODEL_PATH
