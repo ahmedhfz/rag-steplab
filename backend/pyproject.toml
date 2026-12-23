@@ -3,14 +3,14 @@
 #
 # Docling 2.117.0 yığınının üst sınırlarını aşan güvenlik tabanları. docling-core, docling-parse ve
 # docling-ibm-models pillow<13 ve huggingface-hub<2 ister; düzeltmeler yalnız pillow 13.0.0 ve
-# transformers 5.25.0'da var (transformers 5.25+ da huggingface-hub>=2 ister). Paketler yalnız worker ve
+# transformers 5.25.0'da var (transformers 5.25+ da huggingface-hub>=2 ister). docling-ibm-models 3.x'in
+# macOS'a özel transformers<5.9 sınırı da aşılır (4.x'te kalktı; macOS'ta denenmedi): platforma göre
+# ayrı sürüm kilitlenirse Dependabot bu paketleri güncelleyemez. Paketler yalnız worker ve
 # dev lock'larında bulunur; bu lock'lar `--no-deps` ile kurulur, aksi halde pip aşılan üst sınırlar
 # yüzünden kurulumu reddeder. Gerekçe, doğrulama ve kaldırma koşulu: docs/deployment.md.
 [tool.uv]
 override-dependencies = [
     "pillow>=13.0.0",
-    "transformers>=5.25.0 ; sys_platform != 'darwin'",
-    "transformers>=5.4,<5.9 ; sys_platform == 'darwin'",
-    "huggingface-hub>=2.4.0 ; sys_platform != 'darwin'",
-    "huggingface-hub>=1.0,<2 ; sys_platform == 'darwin'",
+    "transformers>=5.25.0",
+    "huggingface-hub>=2.4.0",
 ]

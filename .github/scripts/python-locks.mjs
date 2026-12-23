@@ -13,12 +13,6 @@ const backend = path.resolve(import.meta.dirname, "../../backend");
 // Sıra önemli: diğer girdiler requirements.txt'yi constraint olarak kullanır.
 const locks = ["requirements", "requirements-ci", "requirements-worker", "requirements-dev"];
 const compileOptions = ["--universal", "--generate-hashes", "--python-version", "3.13"];
-// Lock'ların kurulabildiği ortamlar (Python 3.13): marker'ların anlamca aynı olup olmadığı bunlarda sınanır.
-const installPlatforms = [
-  "x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu",
-  "x86_64-pc-windows-msvc", "aarch64-pc-windows-msvc",
-  "x86_64-apple-darwin", "aarch64-apple-darwin",
-];
 
 function compile(name, outputFile, extraArgs = []) {
   execFileSync("uv", ["pip", "compile", ...compileOptions, ...extraArgs, "--output-file", outputFile, `${name}.in`], {
@@ -73,28 +67,7 @@ function stripHashes(text) {
 
 // Marker'lar platform kümesine göre farklı yazılabilir; tutarlılıkta yalnız sürüm/URL karşılaştırılır.
 function versions(values) {
-  return [...new Set(values.map(withoutMarker))].sort().join(", ");
-}
-
-function withoutMarker(entry) {
-  return entry.split(" ; ")[0];
-}
-
-// Verilen girdilerden bir platformda gerçekten kurulacak olanlar; marker'ları uv değerlendirir.
-function installedOn(platform, entries, tempDir) {
-  const input = path.join(tempDir, "markers.in");
-  writeFileSync(input, `${entries.join("\n")}\n`);
-  return execFileSync("uv", ["--no-config", "pip", "compile", "--no-deps", "--no-header", "--no-annotate", "--quiet",
-    "--python-version", "3.13", "--python-platform", platform, input], { encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] });
-}
-
-// Dependabot'un gömülü uv'si bizimkinden farklı sürümdedir ve aynı marker'ı başka yazabilir. Yalnız paket,
-// sürüm/URL ve hash'ler birebir aynıysa ve her platformda aynı küme kuruluyorsa fark yazım farkıdır.
-function onlyMarkerSpellingDiffers(stale, missing, before, after, tempDir) {
-  const signature = (entries, hashes) => entries.map((entry) => `${withoutMarker(entry)} ${hashes.get(entry).join()}`).sort().join("\n");
-  return stale.length > 0
-    && signature(stale, before) === signature(missing, after)
-    && installPlatforms.every((platform) => installedOn(platform, stale, tempDir) === installedOn(platform, missing, tempDir));
+  return [...new Set(values.map((value) => value.split(" ; ")[0]))].sort().join(", ");
 }
 
 function check() {
@@ -115,7 +88,7 @@ function check() {
       }
       const missing = [...after.keys()].filter((entry) => !before.has(entry));
       const stale = [...before.keys()].filter((entry) => !after.has(entry));
-      if ((missing.length || stale.length) && !onlyMarkerSpellingDiffers(stale, missing, before, after, tempDir)) {
+      if (missing.length || stale.length) {
         failures.push(`backend/${name}.txt is out of date with backend/${name}.in`
           + `\n  expected: ${missing.join(", ") || "-"}\n  committed: ${stale.join(", ") || "-"}`);
       }

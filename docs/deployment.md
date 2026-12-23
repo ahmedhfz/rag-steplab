@@ -171,7 +171,8 @@ Docling'in resmî olarak desteklediği bir küme değildir: Docling 2.117.0 + Pi
 transformers 5.27.1, TR ve EN örnek PDF'lerde eski birleşimle birebir aynı normalize
 çıktıyı verir. Pillow 13.0.0'da düzeltmesi henüz yayımlanmamış tek kayıt CVE-2026-137940'tır
 (ImageMath tamsayı bölmesi); ne uygulama ne worker paketleri ImageMath kullandığı için audit'te
-muaftır ve düzeltilmiş sürüm çıkınca kaldırılır. Override listesi değişirse bu karşılaştırma tekrarlanır; Docling
+muaftır ve düzeltilmiş sürüm çıkınca kaldırılır. `docling-ibm-models` 3.x'in macOS'a özel transformers sınırı da aşılır; bu birleşim macOS'ta denenmedi.
+Override listesi değişirse bu karşılaştırma tekrarlanır; Docling
 yükseltilince override'lar ve `--no-deps` kaldırılır.
 Dependabot npm, Python (`uv` lock'ları) ve SHA ile pinli GitHub Actions için haftalık,
 bounded PR üretir. Repository private ve GitHub Code Scanning etkin olmadığı
