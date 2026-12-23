@@ -181,9 +181,10 @@ export function DocumentLibrary() {
                           <TableRow className="group/row" data-state={isActive ? "selected" : undefined} data-testid="document-library-row" key={document.id}>
                             <th className="relative min-w-0 px-5 py-3 text-left align-middle font-medium" scope="row">
                               {isActive ? <span aria-hidden="true" className="absolute inset-y-0 left-0 w-0.5 bg-fg-brand-primary" /> : null}
-                              <button aria-describedby={parseFailure ? parseFailureId : undefined} aria-label={`${labels.select}: ${document.fileName}`} aria-pressed={isActive} className="flex w-full min-w-0 items-center gap-3 rounded-md text-left" onClick={() => void selectPersistedDocument(document.id)} title={document.fileName} type="button">
+                              <button aria-describedby={parseFailure ? parseFailureId : undefined} aria-label={`${labels.select}: ${document.fileName}${isActive ? ` ${labels.inUse}` : ""}`} aria-pressed={isActive} className="flex w-full min-w-0 items-center gap-3 rounded-md text-left" onClick={() => void selectPersistedDocument(document.id)} title={document.fileName} type="button">
                                 <FileTile active={isActive} />
                                 <span className={cn("min-w-0 flex-1 truncate text-sm", isActive ? "font-semibold text-primary" : "font-medium text-secondary group-hover/row:text-primary")} data-testid="document-library-name">{document.fileName}</span>
+                                {" "}
                                 {isActive ? <Badge className="shrink-0" color="brand" data-tone="active" size="sm">{labels.inUse}</Badge> : null}
                               </button>
                               {/* One line under the name (aligned past the file tile); the full sentence is its tooltip. */}
