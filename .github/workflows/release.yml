@@ -36,7 +36,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    # Production secret'ları yalnız bu environment'ta; deployment branch policy = main.
+    # Production secret'ları henüz repository seviyesinde; hedef yerleşim docs/deployment.md'de.
     environment: production-release
     env:
       MODAL_APP: rag-steplab-api
