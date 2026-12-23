@@ -19,6 +19,10 @@ updates:
       # desteklediğinde bu kuralı silin.
       - dependency-name: "eslint"
         update-types: ["version-update:semver-major"]
+      # typescript-eslint TypeScript 7'yi desteklemiyor (peer `typescript <6.1.0`, lint hiç başlamıyor).
+      # Desteklediğinde bu kuralı silin.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
 
   # backend/requirements*.in → requirements*.txt hash'li uv lock'ları. Dependabot `uv pip compile`
   # başlığındaki seçeneklerle (--universal --generate-hashes --python-version) lock'ları yeniden üretir;
